@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Reakcija na boju</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: orange;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #pravokutnik {
+            width: 350px;
+            height: 200px;
+            background: red;
+            margin: 30px auto;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #poruka {
+            font-size: 24px;
+            color: yellow;
+        }
+
+        p {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> REAKCIJA NA BOJU </h1>
+
+    <p>Klikni na Pokreni i čekaj da pravokutnik pozeleni.</p>
+
+    <button onclick="pokreniIgru()">Pokreni igru</button>
+
+    <div id="pravokutnik" onclick="klikNaPravokutnik()"></div>
+
+    <h2 id="poruka">Spreman? Pokreni igru!</h2>
+
+    <p>Vrijeme reakcije: <span id="vrijeme">-</span> ms</p>
+
+    <p>Najbolje vrijeme: <span id="najbolje">-</span> ms</p>
+
+    <script>
+
+        let timer;
+        let pocetak;
+        let igraPokrenuta = false;
+        let cekanje = false;
+        let najboljeVrijeme = Infinity;
+
+        function pokreniIgru() {
+
+          
+            if (cekanje || igraPokrenuta) {
+                return;
+            }
+
+            clearTimeout(timer);
+
+            igraPokrenuta = false;
+            cekanje = true;
+
+            document.getElementById("pravokutnik").style.background = "red";
+            document.getElementById("poruka").innerText = "Čekaj zelenu boju...";
+            document.getElementById("vrijeme").innerText = "-";
+
+            
+            let cekanjeVrijeme = Math.random() * 3000 + 2000;
+
+            timer = setTimeout(function() {
+
+                document.getElementById("pravokutnik").style.background = "green";
+
+                pocetak = Date.now();
+
+                cekanje = false;
+                igraPokrenuta = true;
+
+                document.getElementById("poruka").innerText = "KLIKNI SADA!";
+
+            }, cekanjeVrijeme);
+        }
+
+        function klikNaPravokutnik() {
+
+          
+            if (cekanje) {
+
+                clearTimeout(timer);
+
+                cekanje = false;
+
+                document.getElementById("poruka").innerText = "Prerano! Pokušaj ponovno.";
+
+                document.getElementById("pravokutnik").style.background = "red";
+
+                return;
+            }
+
+            if (igraPokrenuta) {
+
+                let kraj = Date.now();
+
+                let rezultat = kraj - pocetak;
+
+                igraPokrenuta = false;
+
+                document.getElementById("vrijeme").innerText = rezultat;
+
+                document.getElementById("poruka").innerText =
+                    "Bravo! Tvoje vrijeme reakcije je " + rezultat + " ms.";
+
+                document.getElementById("pravokutnik").style.background = "red";
+
+               
+                if (rezultat < najboljeVrijeme) {
+
+                    najboljeVrijeme = rezultat;
+
+                    document.getElementById("najbolje").innerText =
+                        najboljeVrijeme;
+
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
