@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Automobil</h1>
+
+<p id="podaci"></p>
+
+<button id="upali">Upali</button>
+<button id="ugasi">Ugasi</button>
+<button id="ubrzaj">Ubrzaj</button>
+
+<script>
+
+let automobil = {
+    marka: "BMW",
+    brzina: 0,
+    upaljen: false,
+
+    upali: function() {
+        this.upaljen = true;
+    },
+
+    ugasi: function() {
+        this.upaljen = false;
+        this.brzina = 0;
+    },
+
+    ubrzaj: function() {
+        if (this.upaljen) {
+            this.brzina += 10;
+        }
+    },
+
+    prikazi: function() {
+        document.getElementById("podaci").innerHTML =
+            "Marka: " + this.marka +
+            "<br>Brzina: " + this.brzina +
+            "<br>Upaljen: " + this.upaljen;
+    }
+};
+
+document.getElementById("upali").addEventListener("click", function() {
+    automobil.upali();
+    automobil.prikazi();
+});
+
+document.getElementById("ugasi").addEventListener("click", function() {
+    automobil.ugasi();
+    automobil.prikazi();
+});
+
+document.getElementById("ubrzaj").addEventListener("click", function() {
+    automobil.ubrzaj();
+    automobil.prikazi();
+});
+
+automobil.prikazi();
+
+</script>
+
+</body>
+</html>

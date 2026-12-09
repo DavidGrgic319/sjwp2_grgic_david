@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Semafor</h1>
+
+<div id="crveno" style="background-color:gray; width:80px; height:80px; border-radius:50%;"></div>
+<br>
+<div id="zuto" style="background-color:gray; width:80px; height:80px; border-radius:50%;"></div>
+<br>
+<div id="zeleno" style="background-color:gray; width:80px; height:80px; border-radius:50%;"></div>
+
+<br>
+
+<button onclick="pokreni()">Pokreni</button>
+<button onclick="zaustavi()">Zaustavi</button>
+
+<script>
+
+let timer;
+let pokrenut = false;
+
+function pokreni() {
+    if (pokrenut) {
+        return;
+    }
+
+    pokrenut = true;
+    zeleno();
+}
+
+function zeleno() {
+    if (!pokrenut) return;
+
+    ugasiSve();
+
+    document.getElementById("zeleno").style.backgroundColor = "green";
+
+    timer = setTimeout(zuto, 3000);
+}
+
+function zuto() {
+    if (!pokrenut) return;
+
+    ugasiSve();
+
+    document.getElementById("zuto").style.backgroundColor = "yellow";
+
+    timer = setTimeout(crveno, 2000);
+}
+
+function crveno() {
+    if (!pokrenut) return;
+
+    ugasiSve();
+
+    document.getElementById("crveno").style.backgroundColor = "red";
+
+    timer = setTimeout(zeleno, 3000);
+}
+
+function ugasiSve() {
+    document.getElementById("crveno").style.backgroundColor = "gray";
+    document.getElementById("zuto").style.backgroundColor = "gray";
+    document.getElementById("zeleno").style.backgroundColor = "gray";
+}
+
+function zaustavi() {
+    pokrenut = false;
+    clearTimeout(timer);
+    ugasiSve();
+}
+
+</script>
+
+</body>
+</html>
