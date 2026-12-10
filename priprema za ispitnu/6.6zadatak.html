@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moja stranica</title>
+  </head>
+  <body id="stranica">
+    <h1>Moja stranica</h1>
+    <p id="tekst">Dobrodošli na moju stranicu</p>
+
+    <button type="button" onclick="promijeniTekst()">Promijeni tekst</button>
+    <button type="button" onclick="promijeniBoju('red')">Crvena boja</button>
+    <button type="button" onclick="promijeniBoju('blue')">Plava boja</button>
+    <button type="button" onclick="povecajTekst()">Povećaj tekst</button>
+    <button type="button" onclick="vratiPocetnoStanje()">
+      Vrati početno stanje
+    </button>
+
+    <script>
+      const pocetniTekst = "Dobrodošli na moju stranicu";
+      const pocetnaVelicina = 16;
+
+      function promijeniTekst() {
+        document.getElementById("tekst").innerHTML =
+          "Tekst je uspješno promijenjen";
+      }
+
+      function promijeniBoju(boja) {
+        document.getElementById("stranica").style.backgroundColor = boja;
+      }
+
+      function povecajTekst() {
+        const tekst = document.getElementById("tekst");
+        const trenutnaVelicina = parseFloat(getComputedStyle(tekst).fontSize);
+        tekst.style.fontSize = trenutnaVelicina + 5 + "px";
+      }
+
+      function vratiPocetnoStanje() {
+        document.getElementById("tekst").innerHTML = pocetniTekst;
+        document.getElementById("tekst").style.fontSize =
+          pocetnaVelicina + "px";
+        document.getElementById("stranica").style.backgroundColor = "";
+      }
+    </script>
+  </body>
+</html>
