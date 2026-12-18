@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zvučna ploča</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        .ploca {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px;
+        }
+
+        button {
+            width: 130px;
+            height: 110px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: orange;
+            color: black;
+        }
+
+        button:hover {
+            background: yellow;
+            transform: scale(1.08);
+        }
+
+        #poruka {
+            font-size: 22px;
+            margin-top: 30px;
+            color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MOJA ZVUČNA PLOČA </h1>
+    <p>Pritisni gumb ili odgovarajuću tipku na tipkovnici!</p>
+
+    <div class="ploca">
+        <button onclick="pustiZvuk('a')">
+             Bubanj<br>A
+        </button>
+
+        <button onclick="pustiZvuk('s')">
+             Zvono<br>S
+        </button>
+
+        <button onclick="pustiZvuk('d')">
+             Pljesak<br>D
+        </button>
+
+        <button onclick="pustiZvuk('f')">
+             Efekt<br>F
+        </button>
+    </div>
+
+    <p id="poruka">Pritisnuta tipka: ništa</p>
+
+    <script>
+        
+        const zvukovi = {
+            a: new Audio("sounds/bubanj.mp3"),
+            s: new Audio("sounds/zvono.mp3"),
+            d: new Audio("sounds/pljesak.mp3"),
+            f: new Audio("sounds/efekt.mp3")
+        };
+
+        
+        function pustiZvuk(tipka) {
+
+            document.getElementById("poruka").innerText =
+                "Pritisnuta tipka: " + tipka.toUpperCase();
+
+            if (zvukovi[tipka]) {
+                zvukovi[tipka].currentTime = 0;
+                zvukovi[tipka].play();
+            } else {
+                document.getElementById("poruka").innerText =
+                    "Nema zvuka za tu tipku!";
+            }
+        }
+
+        
+        document.addEventListener("keydown", function(event) {
+            pustiZvuk(event.key.toLowerCase());
+        });
+    </script>
+
+</body>
+</html>
