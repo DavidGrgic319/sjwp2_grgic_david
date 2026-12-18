@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Promjena veličine teksta</h1>
+    <p id="tekst">Tekst. Kliknite na gumbe ispod kako biste promijenili veličinu ovog teksta.</p>
+
+    <button id="povecaj">Povećaj</button>
+    <button id="smanji">Smanji</button>
+    <button id="vrati">Vrati početnu veličinu</button>
+
+    <script>
+        const tekst = document.getElementById("tekst");
+        const povecajGumb = document.getElementById("povecaj");
+        const smanjiGumb = document.getElementById("smanji");
+        const vratiGumb = document.getElementById("vrati");
+
+        let trenutnaVelicina = 16; 
+        tekst.style.fontSize = trenutnaVelicina + "px";
+
+        povecajGumb.addEventListener("click", function() {
+            trenutnaVelicina += 2;
+            tekst.style.fontSize = trenutnaVelicina + "px";
+        });
+
+        smanjiGumb.addEventListener("click", function() {
+            if (trenutnaVelicina > 10) {
+                trenutnaVelicina -= 2;
+                tekst.style.fontSize = trenutnaVelicina + "px";
+            }
+        });
+
+        vratiGumb.addEventListener("click", function() {
+            trenutnaVelicina = 16;
+            tekst.style.fontSize = trenutnaVelicina + "px";
+        });
+    </script>
+    
+</body>
+</html>

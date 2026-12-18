@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Kalkulator popusta</h1>
+    <label for="cijena">Cijena proizvoda:</label>
+    <input type="number" id="cijena" placeholder="Unesite cijenu">
+    <label for="popust">Postotak popusta:</label>
+    <input type="number" id="popust" placeholder="Unesite popust">
+    <button id="izracunaj">Izračunaj</button>
+    <p id="rezultat"></p>
+
+    <script>
+        const cijenaInput = document.getElementById("cijena");
+        const popustInput = document.getElementById("popust");
+        const izracunajButton = document.getElementById("izracunaj");
+        const rezultatParagraph = document.getElementById("rezultat");
+
+        izracunajButton.addEventListener("click", function() {
+            const cijena = parseFloat(cijenaInput.value);
+            const popust = parseFloat(popustInput.value);
+
+            if (isNaN(cijena) || isNaN(popust) || cijena < 0 || popust < 0 || popust > 100) {
+                rezultatParagraph.textContent = "Unesite ispravne podatke!";
+            } else {
+                const novaCijena = cijena * (1 - popust / 100);
+                rezultatParagraph.textContent = `Cijena nakon popusta iznosi: ${novaCijena.toFixed(2)} €.`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Informacije o mobitelu</h1>
+
+    <p id="informacije"></p>
+
+    <button id="napuni">Napuni bateriju</button>
+    <button id="koristi">Koristi mobitel</button>
+    <button id="prikazi">Prikaži podatke</button>
+
+    <script>
+        const mobitel = {
+            marka: "Samsung",
+            model: "Galaxy S21",
+            kapacitetBaterije: 4000,
+            razinaBaterije: 50,
+
+            prikaziPodatke: function() {
+                return `Marka: ${this.marka}, Model: ${this.model}, Kapacitet baterije: ${this.kapacitetBaterije} mAh, Trenutačna razina baterije: ${this.razinaBaterije}%`;
+            },
+
+            napuni: function() {
+                this.razinaBaterije += 10;
+                if (this.razinaBaterije > 100) {
+                    this.razinaBaterije = 100;
+                }
+            },
+
+            koristi: function() {
+                this.razinaBaterije -= 10;
+                if (this.razinaBaterije < 0) {
+                    this.razinaBaterije = 0;
+                }
+            }
+        };
+
+        const informacijeElement = document.getElementById("informacije");
+        const napuniGumb = document.getElementById("napuni");
+        const koristiGumb = document.getElementById("koristi");
+        const prikaziGumb = document.getElementById("prikazi");
+
+        function azurirajPrikaz() {
+            informacijeElement.textContent = mobitel.prikaziPodatke();
+        }
+
+        napuniGumb.addEventListener("click", function() {
+            mobitel.napuni();
+            azurirajPrikaz();
+        });
+
+        koristiGumb.addEventListener("click", function() {
+            mobitel.koristi();
+            azurirajPrikaz();
+        });
+
+        prikaziGumb.addEventListener("click", function() {
+            azurirajPrikaz();
+        });
+
+        azurirajPrikaz();
+    </script>
+    
+</body>
+</html>
