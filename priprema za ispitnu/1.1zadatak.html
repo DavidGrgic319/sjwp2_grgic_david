@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 id="naslov">Moj zadatak</h1>
+
+<p id="tekst">Ovo je početni tekst.</p>
+
+<button onclick="crvena()">Crvena</button>
+<button onclick="plava()">Plava</button>
+<button onclick="zelena()">Zelena</button>
+<button onclick="promijeni()">Promijeni tekst</button>
+
+<script>
+
+function crvena() {
+    document.body.style.backgroundColor = "red";
+}
+
+function plava() {
+    document.body.style.backgroundColor = "blue";
+}
+
+function zelena() {
+    document.body.style.backgroundColor = "green";
+}
+
+function promijeni() {
+    document.getElementById("tekst").innerHTML = "Tekst je promijenjen!";
+}
+
+</script>
+
+</body>
+</html>

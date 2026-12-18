@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automobil</title>
+</head>
+<body>
+
+    <h1>Informacije o automobilu</h1>
+
+    <p id="podaci"></p>
+
+    <button id="ubrzaj">Ubrzaj</button>
+    <button id="uspori">Uspori</button>
+
+    <script>
+        const automobil = {
+            marka: "BMW",
+            model: "M3",
+            godina: 2022,
+            brzina: 50,
+
+            prikaziPodatke: function() {
+                return "Marka: " + this.marka +
+                    "<br>Model: " + this.model +
+                    "<br>Godina: " + this.godina +
+                    "<br>Brzina: " + this.brzina + " km/h";
+            },
+
+            ubrzaj: function() {
+                this.brzina += 10;
+            },
+
+            uspori: function() {
+                this.brzina -= 10;
+
+                if (this.brzina < 0) {
+                    this.brzina = 0;
+                }
+            }
+        };
+
+        const podaci = document.getElementById("podaci");
+
+        function prikazi() {
+            podaci.innerHTML = automobil.prikaziPodatke();
+        }
+
+        document.getElementById("ubrzaj").addEventListener("click", function() {
+            automobil.ubrzaj();
+            prikazi();
+        });
+
+        document.getElementById("uspori").addEventListener("click", function() {
+            automobil.uspori();
+            prikazi();
+        });
+
+        prikazi();
+    </script>
+
+</body>
+</html>

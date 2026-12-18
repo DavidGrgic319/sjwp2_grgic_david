@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Termostat</title>
+</head>
+<body>
+
+    <h1>Digitalni termostat</h1>
+
+    <p id="stanje"></p>
+
+    <button id="ukljuci">Uključi</button>
+    <button id="iskljuci">Isključi</button>
+    <button id="povecaj">Povećaj temperaturu</button>
+    <button id="smanji">Smanji temperaturu</button>
+
+    <script>
+        let termostat = {
+            temperatura: 20,
+            zadanaTemperatura: 22,
+            ukljucen: false,
+
+            ukljuci: function() {
+                this.ukljucen = true;
+            },
+
+            iskljuci: function() {
+                this.ukljucen = false;
+            },
+
+            povecaj: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura++;
+                }
+            },
+
+            smanji: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura--;
+                }
+            },
+
+            prikaziStanje: function() {
+                let tekst = "Trenutna temperatura: " +
+                    this.temperatura + " °C<br>";
+
+                tekst += "Zadana temperatura: " +
+                    this.zadanaTemperatura + " °C<br>";
+
+                tekst += "Termostat: " +
+                    (this.ukljucen ? "Uključen" : "Isključen");
+
+                if (this.ukljucen &&
+                    this.zadanaTemperatura > this.temperatura) {
+                    tekst += "<br>Grijanje uključeno";
+                }
+
+                return tekst;
+            }
+        };
+
+        function prikazi() {
+            document.getElementById("stanje").innerHTML =
+                termostat.prikaziStanje();
+        }
+
+        document.getElementById("ukljuci").addEventListener("click", function() {
+            termostat.ukljuci();
+            prikazi();
+        });
+
+        document.getElementById("iskljuci").addEventListener("click", function() {
+            termostat.iskljuci();
+            prikazi();
+        });
+
+        document.getElementById("povecaj").addEventListener("click", function() {
+            termostat.povecaj();
+            prikazi();
+        });
+
+        document.getElementById("smanji").addEventListener("click", function() {
+            termostat.smanji();
+            prikazi();
+        });
+
+        prikazi();
+    </script>
+
+</body>
+</html>

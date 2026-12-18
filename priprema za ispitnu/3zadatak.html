@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kviz</title>
+</head>
+<body>
+
+    <h1>Kviz znanja</h1>
+
+    <h2 id="pitanje"></h2>
+
+    <div id="odgovori"></div>
+
+    <p id="poruka"></p>
+    <p id="vrijeme"></p>
+
+    <script>
+        let pitanja = [
+            {
+                pitanje: "Koliko je 2 + 2?",
+                odgovori: ["3", "4", "5"],
+                tocno: "4"
+            },
+            {
+                pitanje: "Glavni grad Hrvatske?",
+                odgovori: ["Zagreb", "Split", "Osijek"],
+                tocno: "Zagreb"
+            },
+            {
+                pitanje: "Koliko dana ima tjedan?",
+                odgovori: ["5", "6", "7"],
+                tocno: "7"
+            },
+            {
+                pitanje: "Koja je boja trave?",
+                odgovori: ["Plava", "Zelena", "Crvena"],
+                tocno: "Zelena"
+            },
+            {
+                pitanje: "Koliko je 5 x 2?",
+                odgovori: ["10", "15", "20"],
+                tocno: "10"
+            }
+        ];
+
+        let broj = 0;
+        let bodovi = 0;
+        let timer;
+        let odabrano = false;
+        let gotovo = false;
+
+        function prikaziPitanje() {
+            if (broj >= pitanja.length) {
+                gotovo = true;
+                document.getElementById("pitanje").innerHTML =
+                    "Kviz je završen!";
+
+                document.getElementById("odgovori").innerHTML =
+                    "Točni odgovori: " + bodovi + " / 5 " +
+                    '<br><button onclick="novaIgra()">Nova igra</button>';
+
+                document.getElementById("vrijeme").innerHTML = "";
+                return;
+            }
+
+            odabrano = false;
+
+            document.getElementById("pitanje").innerHTML =
+                pitanja[broj].pitanje;
+
+            document.getElementById("poruka").innerHTML = "";
+
+            let tekst = "";
+
+            for (let i = 0; i < 3; i++) {
+                tekst += '<button onclick="provjeri(this.innerHTML)">' +
+                    pitanja[broj].odgovori[i] + '</button> ';
+            }
+
+            document.getElementById("odgovori").innerHTML = tekst;
+
+            let sekunde = 10;
+            document.getElementById("vrijeme").innerHTML =
+                "Vrijeme: " + sekunde;
+
+            clearInterval(timer);
+
+            timer = setInterval(function() {
+                sekunde--;
+
+                document.getElementById("vrijeme").innerHTML =
+                    "Vrijeme: " + sekunde;
+
+                if (sekunde <= 0) {
+                    clearInterval(timer);
+
+                    odabrano = true;
+
+                    document.getElementById("poruka").innerHTML =
+                        "Vrijeme je isteklo!";
+
+                    setTimeout(function() {
+                        broj++;
+                        prikaziPitanje();
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        function provjeri(odgovor) {
+            if (odabrano || gotovo) {
+                return;
+            }
+
+            odabrano = true;
+            clearInterval(timer);
+
+            if (odgovor == pitanja[broj].tocno) {
+                bodovi++;
+                document.getElementById("poruka").innerHTML =
+                    "Točan odgovor!";
+            } else {
+                document.getElementById("poruka").innerHTML =
+                    "Netočan odgovor!";
+            }
+
+            setTimeout(function() {
+                broj++;
+                prikaziPitanje();
+            }, 2000);
+        }
+
+        function novaIgra() {
+            broj = 0;
+            bodovi = 0;
+            gotovo = false;
+            prikaziPitanje();
+        }
+
+        prikaziPitanje();
+    </script>
+
+</body>
+</html>

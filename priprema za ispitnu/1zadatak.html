@@ -1,5 +1,6 @@
 
 <!DOCTYPE html>
+<<<<<<< HEAD
 <html lang="hr">
 <head>
     <meta charset="UTF-8">
@@ -101,6 +102,56 @@
         
         document.addEventListener("keydown", function(event) {
             pustiZvuk(event.key.toLowerCase());
+=======
+<html>
+<head>
+    <title>Zvučna ploča</title>
+</head>
+<body>
+
+    <h1>Zvučna ploča</h1>
+
+    <button onclick="pustiZvuk('bubanj')">Bubanj (A)</button>
+    <button onclick="pustiZvuk('zvono')">Zvono (S)</button>
+    <button onclick="pustiZvuk('pljesak')">Pljesak (D)</button>
+    <button onclick="pustiZvuk('efekt')">Efekt (F)</button>
+
+    <p id="poruka">Pritisnuta tipka: nema</p>
+
+    <script>
+        let zvukovi = {
+            "a": "bubanj.mp3",
+            "s": "zvono.mp3",
+            "d": "pljesak.mp3",
+            "f": "efekt.mp3"
+        };
+
+        function pustiZvuk(naziv) {
+            let tipke = {
+                "bubanj": "a",
+                "zvono": "s",
+                "pljesak": "d",
+                "efekt": "f"
+            };
+
+            let zvuk = new Audio(zvukovi[tipke[naziv]]);
+            zvuk.play();
+        }
+
+        document.addEventListener("keydown", function(event) {
+            let tipka = event.key.toLowerCase();
+
+            document.getElementById("poruka").innerHTML =
+                "Pritisnuta tipka: " + tipka;
+
+            if (zvukovi[tipka]) {
+                let zvuk = new Audio(zvukovi[tipka]);
+                zvuk.play();
+            } else {
+                document.getElementById("poruka").innerHTML =
+                    "Nema zvuka za tu tipku: " + tipka;
+            }
+>>>>>>> c284178ab41d0f45390b373515a57aff8122712d
         });
     </script>
 

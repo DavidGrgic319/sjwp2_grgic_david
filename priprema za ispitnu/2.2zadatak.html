@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Brojač</h1>
+
+<h2 id="broj">0</h2>
+
+<button onclick="povecaj()">Povećaj</button>
+<button onclick="smanji()">Smanji</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+
+let broj = 0;
+
+function povecaj() {
+    broj++;
+    document.getElementById("broj").innerHTML = broj;
+}
+
+function smanji() {
+    broj--;
+    document.getElementById("broj").innerHTML = broj;
+}
+
+function reset() {
+    broj = 0;
+    document.getElementById("broj").innerHTML = broj;
+}
+
+</script>
+
+</body>
+</html>

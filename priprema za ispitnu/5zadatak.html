@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Evidencija uređaja</title>
+</head>
+<body>
+
+    <h1>Evidencija uređaja</h1>
+
+    <button onclick="prikaziSve()">Prikaži sve</button>
+    <button onclick="prikaziNeispravne()">Prikaži samo neispravne</button>
+
+    <div id="uredaji"></div>
+
+    <script>
+        function Uredaj(naziv, proizvodac, godinaProizvodnje, ispravan) {
+            this.naziv = naziv;
+            this.proizvodac = proizvodac;
+            this.godinaProizvodnje = godinaProizvodnje;
+            this.ispravan = ispravan;
+
+            this.prikaziPodatke = function() {
+                return "Naziv: " + this.naziv +
+                    "<br>Proizvođač: " + this.proizvodac +
+                    "<br>Godina: " + this.godinaProizvodnje +
+                    "<br>Stanje: " + (this.ispravan ? "Ispravan" : "Neispravan");
+            };
+
+            this.promijeniStanje = function() {
+                this.ispravan = !this.ispravan;
+            };
+        }
+
+        let lista = [
+            new Uredaj("Laptop", "HP", 2022, true),
+            new Uredaj("Mobitel", "Samsung", 2023, false),
+            new Uredaj("Monitor", "LG", 2021, true),
+            new Uredaj("Tipkovnica", "Logitech", 2020, false)
+        ];
+
+        function prikazi(neispravni) {
+            let tekst = "";
+
+            for (let i = 0; i < lista.length; i++) {
+
+                if (neispravni && lista[i].ispravan) {
+                    continue;
+                }
+
+                tekst += "<hr>";
+                tekst += lista[i].prikaziPodatke();
+
+                tekst += '<br><button onclick="promijeni(' + i + ')">' +
+                    'Promijeni stanje</button><br>';
+            }
+
+            document.getElementById("uredaji").innerHTML = tekst;
+        }
+
+        function promijeni(broj) {
+            lista[broj].promijeniStanje();
+            prikazi(false);
+        }
+
+        function prikaziSve() {
+            prikazi(false);
+        }
+
+        function prikaziNeispravne() {
+            prikazi(true);
+        }
+
+        prikaziSve();
+    </script>
+
+</body>
+</html>

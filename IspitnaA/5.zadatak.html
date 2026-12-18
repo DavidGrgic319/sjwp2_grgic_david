@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test brzine reakcije</title>
+
+    <style>
+        #podrucje {
+            width: 300px;
+            height: 150px;
+            background-color: gray;
+            color: white;
+            text-align: center;
+            line-height: 150px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Test brzine reakcije</h1>
+
+    <button id="zapocni">Započni test</button>
+
+    <div id="podrucje">Čekaj...</div>
+
+    <p id="rezultat"></p>
+
+    <script>
+        const podrucje = document.getElementById("podrucje");
+        const rezultat = document.getElementById("rezultat");
+
+        const testReakcije = {
+            vrijemePocetka: 0,
+            vrijemeReakcije: 0,
+            pokrenut: false,
+
+            pokreni: function() {
+
+                this.pokrenut = false;
+
+                podrucje.style.backgroundColor = "gray";
+                podrucje.textContent = "Čekaj...";
+                rezultat.textContent = "";
+
+                let cekanje = Math.floor(Math.random() * 3000) + 2000;
+
+                setTimeout(() => {
+                    this.prikaziSignal();
+                }, cekanje);
+            },
+
+            prikaziSignal: function() {
+
+                podrucje.style.backgroundColor = "green";
+                podrucje.textContent = "KLIKNI!";
+
+                this.vrijemePocetka = Date.now();
+                this.pokrenut = true;
+            },
+
+            izmjeriReakciju: function() {
+
+                if (this.pokrenut == true) {
+
+                    this.vrijemeReakcije = Date.now();
+
+                    let vrijeme = this.vrijemeReakcije - this.vrijemePocetka;
+
+                    rezultat.textContent = "Vrijeme reakcije: " + vrijeme + " ms";
+
+                    podrucje.style.backgroundColor = "gray";
+                    podrucje.textContent = "Gotovo!";
+
+                    this.pokrenut = false;
+                }
+            }
+        };
+
+        document.getElementById("zapocni").addEventListener("click", function() {
+            testReakcije.pokreni();
+        });
+
+        podrucje.addEventListener("click", function() {
+            testReakcije.izmjeriReakciju();
+        });
+    </script>
+
+</body>
+</html>
