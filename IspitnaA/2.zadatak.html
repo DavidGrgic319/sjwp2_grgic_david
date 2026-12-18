@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promjena izgleda</title>
+</head>
+<body>
+
+    <h1>Promjena izgleda</h1>
+
+    <p id="tekst">Ovo je neki tekst.</p>
+
+    <button id="crvena">Crvena</button>
+    <button id="plava">Plava</button>
+    <button id="zelena">Zelena</button>
+
+    <script>
+        const tekst = document.getElementById("tekst");
+
+        document.getElementById("crvena").addEventListener("click", function() {
+            tekst.style.color = "red";
+        });
+
+        document.getElementById("plava").addEventListener("click", function() {
+            tekst.style.color = "blue";
+        });
+
+        document.getElementById("zelena").addEventListener("click", function() {
+            tekst.style.color = "green";
+        });
+    </script>
+
+</body>
+</html>
